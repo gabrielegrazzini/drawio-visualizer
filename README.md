@@ -12,6 +12,8 @@ Lettore offline di schemi draw.io in italiano per iPhone e iPad. Consigliato iOS
 
 ## Utilizzo e limiti
 
+Nel lettore, tocca la luna per attivare lo sfondo nero o il sole per tornare allo sfondo originale. Folio ricorda la scelta sul dispositivo anche offline.
+
 Trascina per spostarti e pizzica per variare lo zoom. Un doppio tocco ingrandisce. Tocca la percentuale per tornare al 100% o il pulsante a destra per adattare lo schema. Puoi nascondere le barre e scegliere la pagina nei file multipagina.
 
 Sono supportati file XML draw.io con mxGraphModel o mxfile, anche con pagine compresse. Le miniature importate sono rappresentazioni schematiche della prima pagina. Immagini remote, font esterni e risorse aggiuntive non sono necessari né scaricati. Usa immagini incorporate. Alcune forme personalizzate, formule e stili avanzati possono differire da diagrams.net. Non sono supportati PDF o diagrammi incorporati in PNG.

@@ -72,13 +72,14 @@
     <section id="reader" hidden>
       <header class="row">
         <button id="back" class="square" data-icon="left" aria-label="Torna alla libreria"></button>
-        <strong id="name"></strong
-        ><button
-          class="square"
-          id="expand"
-          data-icon="expand"
-          aria-label="Nascondi comandi"
-        ></button>
+        <strong id="name"></strong>
+        <div class="row">
+          <button id="background" class="square" aria-label="Sfondo nero" aria-pressed="false" title="Sfondo nero">
+            <span data-icon="moon"></span>
+            <span data-icon="sun"></span>
+          </button>
+          <button class="square" id="expand" data-icon="expand" aria-label="Nascondi comandi"></button>
+        </div>
       </header>
       <div id="stage"><div id="world"></div></div>
       <div class="controls">

@@ -66,6 +66,14 @@ with sync_playwright() as p:
     page.wait_for_timeout(600)
     print('After zoom',count())
     assert 0<count()<n
+    background = page.get_by_role('button', name='Sfondo nero')
+    stage = page.locator('#stage')
+    expect(stage).to_have_css('background-color', 'rgb(255, 255, 255)')
+    transform = page.locator('#world').evaluate('el=>el.style.transform')
+    background.tap()
+    expect(stage).to_have_css('background-color', 'rgb(0, 0, 0)')
+    expect(background).to_have_attribute('aria-pressed', 'true')
+    assert page.locator('#world').evaluate('el=>el.style.transform') == transform
     shot=Image.open(io.BytesIO(page.screenshot())).convert("RGB")
     assert sum(1 for r,g,b in getattr(shot,"get_flattened_data",shot.getdata)() if b>215 and g<205 and r<225)>50000
     before=page.locator('#world').evaluate('el=>el.style.transform')
@@ -80,6 +88,12 @@ with sync_playwright() as p:
     page.set_viewport_size({'width':1024,'height':768})
     page.locator('#pages button').last.click()
     expect(page.locator('#world')).to_contain_text('Login')
+    expect(stage).to_have_css('background-color', 'rgb(0, 0, 0)')
+    dark_text = page.locator('#world text').first.evaluate('el=>getComputedStyle(el).fill')
+    background.tap()
+    expect(stage).to_have_css('background-color', 'rgb(255, 255, 255)')
+    assert page.locator('#world text').first.evaluate('el=>getComputedStyle(el).fill') != dark_text
+    background.tap()
     page.locator('#back').click()
     page.locator('#list').click()
     page.locator('.more').click()
@@ -90,6 +104,9 @@ with sync_playwright() as p:
     expect(page.locator('.open')).to_have_count(3)
     page.locator('.open').last.click()
     expect(page.locator('#world')).to_contain_text('Interviste')
+    expect(stage).to_have_css('background-color', 'rgb(0, 0, 0)')
+    background.tap()
+    expect(stage).to_have_css('background-color', 'rgb(255, 255, 255)')
     page.locator('#back').click()
     page.locator('#files').set_input_files({'name':'test.xml','mimeType':'text/xml','buffer':b'<broken/>'})
     expect(page.locator('dialog')).to_be_visible()
