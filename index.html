@@ -38,13 +38,8 @@
           <h1>Libreria</h1>
           <button class="primary" data-import data-icon="upload">Importa schema</button>
         </div>
-        <input
-          type="file"
-          id="files"
-          accept=".drawio,.xml,application/xml,text/xml"
-          multiple
-          hidden
-        />
+        <!-- iPadOS may disable .drawio files when accept is set. Validate the content after selection. -->
+        <input type="file" id="files" multiple hidden />
         <button class="drop" data-import>
           <img src="sheets.svg" alt="" />
           <span

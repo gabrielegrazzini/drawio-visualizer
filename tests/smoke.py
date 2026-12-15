@@ -41,7 +41,12 @@ with sync_playwright() as p:
     expect(page.locator('#status')).to_have_class('ready',timeout=20000)
     assert page.evaluate('document.documentElement.scrollWidth')==390
     n=400
-    page.locator('#files').set_input_files({'name':'Foto.drawio','mimeType':'application/xml','buffer':fixture(n)})
+    with page.expect_file_chooser() as picker:
+        page.get_by_role('button', name='Importa schema').tap()
+    chooser = picker.value
+    assert chooser.element.get_attribute('accept') is None
+    assert chooser.is_multiple()
+    chooser.set_files({'name':'Foto.drawio','mimeType':'application/octet-stream','buffer':fixture(n)})
     expect(page.locator('.open')).to_have_count(4,timeout=20000)
     page.wait_for_function('!!navigator.serviceWorker.controller')
     server.shutdown()
