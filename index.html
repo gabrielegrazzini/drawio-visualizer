@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Folio" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>Folio · Libreria</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div id="library">
+      <header>
+        <div class="wrap row">
+          <div class="brand"><img src="icon.svg" width="36" alt="" />Folio</div>
+          <button id="status"><span></span><b>Preparazione offline…</b></button>
+          <div class="divider"></div>
+          <button
+            id="help"
+            class="square"
+            title="Guida"
+            aria-label="Guida"
+            data-icon="help"
+          ></button>
+        </div>
+      </header>
+      <main class="wrap">
+        <div class="row heading">
+          <h1>Libreria</h1>
+          <button class="primary" data-import data-icon="upload">Importa schema</button>
+        </div>
+        <input
+          type="file"
+          id="files"
+          accept=".drawio,.xml,application/xml,text/xml"
+          multiple
+          hidden
+        />
+        <button class="drop" data-import>
+          <img src="sheets.svg" alt="" />
+          <span
+            ><strong>Trascina qui i tuoi schemi</strong>
+            <span class="browse">oppure <u>sfoglia i file</u> sul dispositivo</span>
+            <span class="formats"><small>.drawio</small><small>.xml</small></span></span
+          >
+        </button>
+        <section class="row tools">
+          <label data-icon="search"
+            ><input id="search" type="search" placeholder="Cerca schemi" aria-label="Cerca schemi"
+          /></label>
+          <div class="sort" data-icon="sort">
+            <span>Più recenti</span><i data-icon="down"></i>
+            <select id="order" aria-label="Ordina schemi">
+              <option value="recent">Più recenti</option>
+              <option value="name">Nome A–Z</option>
+              <option value="size">Dimensione</option>
+            </select>
+          </div>
+          <div class="switch">
+            <button data-icon="grid" aria-label="Griglia" class="square" id="grid"></button
+            ><button data-icon="list" aria-label="Elenco" class="square" id="list"></button>
+          </div>
+        </section>
+        <div id="cards"></div>
+        <p id="empty" hidden></p>
+      </main>
+    </div>
+    <section id="reader" hidden>
+      <header class="row">
+        <button id="back" class="square" data-icon="left" aria-label="Torna alla libreria"></button>
+        <strong id="name"></strong
+        ><button
+          class="square"
+          id="expand"
+          data-icon="expand"
+          aria-label="Nascondi comandi"
+        ></button>
+      </header>
+      <div id="stage"><div id="world"></div></div>
+      <div class="controls">
+        <div id="pages" class="bar">
+          <button class="square" data-icon="left" aria-label="Pagina precedente"></button
+          ><select aria-label="Pagina"></select
+          ><button class="square" data-icon="right" aria-label="Pagina seguente"></button>
+        </div>
+        <div class="bar">
+          <button class="square" id="minus" data-icon="minus" aria-label="Riduci"></button
+          ><button id="zoom" title="Zoom al 100%">100%</button
+          ><button class="square" id="plus" data-icon="plus" aria-label="Ingrandisci"></button>
+          <div class="divider"></div>
+          <button id="fit" class="square" data-icon="fit" aria-label="Adatta allo schermo"></button>
+        </div>
+      </div>
+      <button
+        id="restore"
+        class="square bar"
+        data-icon="restore"
+        aria-label="Mostra comandi"
+      ></button>
+    </section>
+    <dialog>
+      <div class="row">
+        <h2></h2>
+        <button class="square" data-icon="close" aria-label="Chiudi"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
