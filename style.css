@@ -416,6 +416,39 @@ dialog #content .danger {
   user-select: none;
   -webkit-user-select: none;
 }
+#reader header .row {
+  flex: none;
+  height: auto;
+}
+#background span {
+  display: flex;
+}
+#background[aria-pressed='false'] [data-icon='sun'],
+#background[aria-pressed='true'] [data-icon='moon'] {
+  display: none;
+}
+#reader.dark {
+  color-scheme: dark;
+  color: #eef2fb;
+  --line: #303440;
+  background: black;
+}
+#reader.dark header,
+#reader.dark .bar {
+  background: #12151c;
+}
+#reader.dark .square {
+  color: #d3ddf2;
+}
+#reader.dark .square:hover {
+  background: #262c39;
+}
+#reader.dark #stage {
+  background: black;
+}
+#reader.dark #world {
+  color: white;
+}
 #reader header {
   position: absolute;
   inset: 0 0 auto;
@@ -425,6 +458,7 @@ dialog #content .danger {
   justify-content: space-between;
 }
 #stage {
+  background: var(--page-background, white);
   position: absolute;
   inset: 0;
   overflow: hidden;

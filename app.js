@@ -3,6 +3,8 @@ import { openReader, closeReader } from './reader.js'
 
 const $ = (s) => document.querySelector(s)
 const paths = {
+  moon: 'M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z',
+  sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
   help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17h.01',
   upload: 'M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 15V3m-5 5 5-5 5 5',
   search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
@@ -72,6 +74,7 @@ $('#help').onclick = $('#status').onclick = () =>
   message('Usare Folio', [
     'In Safari, tocca Condividi e poi Aggiungi alla schermata Home. Apri Folio dalla Home con la rete attiva e attendi “Pronto offline” prima di importare.',
     'Importa file .drawio o .xml. I file restano sul dispositivo, nella memoria di questa app. Conserva gli originali perché iOS può eliminare i dati locali.',
+    'Tocca la luna nel lettore per usare lo sfondo nero o il sole per ripristinare lo sfondo dello schema.',
     'Trascina per spostarti, pizzica per lo zoom o tocca due volte per ingrandire. Gli schemi sono in sola lettura. Usa immagini incorporate perché quelle esterne non vengono scaricate.',
   ])
 async function offline() {

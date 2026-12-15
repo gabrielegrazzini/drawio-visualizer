@@ -1,5 +1,5 @@
 const prefix = 'folio-' + self.registration.scope + '-'
-const cacheName = prefix + '06e16e168b7719fb'
+const cacheName = prefix + 'a976f5fc4ada4cf5'
 const files = [
   './',
   'index.html',

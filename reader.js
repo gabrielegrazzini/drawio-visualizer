@@ -17,6 +17,29 @@ let engine,
   version = 0
 let view = { x: 0, y: 0, z: 1 }
 const pointers = new Map()
+const background = $('#background')
+const themeKey = 'folio.blackBackground'
+function setBackground(dark) {
+  reader.classList.toggle('dark', dark)
+  background.setAttribute('aria-pressed', String(dark))
+  background.title = dark ? 'Ripristina sfondo originale' : 'Sfondo nero'
+}
+try {
+  setBackground(localStorage.getItem(themeKey) === 'true')
+} catch {
+  // The switch still works when storage is disabled.
+}
+function toggleBackground(fail) {
+  const dark = !reader.classList.contains('dark')
+  setBackground(dark)
+  try {
+    localStorage.setItem(themeKey, String(dark))
+  } catch {
+    // Keep the choice for the current session.
+  }
+  // Older Safari versions need draw.io to resolve adaptive colors at render time.
+  if (graph && !mxUtils.lightDarkColorSupported) render(true).catch(fail)
+}
 function loadEngine() {
   if (!engine)
     engine = new Promise((resolve, reject) => {
@@ -130,7 +153,7 @@ function reset() {
   clearTimeout(timer)
   frame = timer = 0
 }
-async function render() {
+async function render(keepView = false) {
   const current = ++version
   reset()
   const index = pages.selectedIndex
@@ -139,6 +162,7 @@ async function render() {
   const model = await doc.page(index)
   if (current !== version) return
   const root = decode(model)
+  if (!mxUtils.lightDarkColorSupported) mxUtils.preferDarkColor = reader.classList.contains('dark')
   graph = new Graph(world)
   graph.setEnabled(false)
   graph.setPanning(false)
@@ -148,11 +172,11 @@ async function render() {
   graph.model.setRoot(root)
   world.style.overflow = 'visible'
   bounds = graph.getGraphBounds()
-  stage.style.background = /^#[0-9a-f]{6}$/i.test(model.getAttribute('background'))
-    ? model.getAttribute('background')
-    : 'white'
+  const color = model.getAttribute('background')
+  stage.style.setProperty('--page-background', /^#[0-9a-f]{6}$/i.test(color) ? color : 'white')
   images = photos(world, doc)
-  fit()
+  if (keepView) schedule()
+  else fit()
 }
 export async function openReader(file, name, fail) {
   const current = ++version
@@ -162,6 +186,7 @@ export async function openReader(file, name, fail) {
   $('#name').textContent = name
   pages.replaceChildren(...names.map((name, i) => new Option(name.replaceAll('&amp;', '&'), i)))
   $('#pages').hidden = names.length < 2
+  background.onclick = () => toggleBackground(fail)
   pages.onchange = () => render().catch(fail)
   reader.hidden = false
   $('#library').hidden = true
